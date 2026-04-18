@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Demo Lab — Inbouncy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --teal: #0B2A3C;
+    --coral: #E05A33;
+    --cream: #F5F0E8;
+    --muted: #7A8E99;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background-color: var(--teal);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+  }
+
+  /* Animated grid background */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(224,90,51,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(224,90,51,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 20s linear infinite;
+    z-index: 0;
+  }
+  @keyframes gridDrift {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  /* Glow orb */
+  .orb {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224,90,51,0.18) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    z-index: 0;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 40px 56px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .logo span { color: var(--coral); }
+  .badge {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--coral);
+    border: 1px solid rgba(224,90,51,0.4);
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+
+  /* Main */
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--coral);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--coral);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -3px;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--coral);
+    display: block;
+  }
+
+  .description {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.65);
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--coral);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 4px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .link-secondary {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(122,142,153,0.4);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .link-secondary:hover { color: var(--cream); }
+
+  /* Decorative counter row */
+  .stats-row {
+    display: flex;
+    gap: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.1s forwards;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+  .stat-divider {
+    width: 1px;
+    background: rgba(245,240,232,0.1);
+    align-self: stretch;
+  }
+
+  /* Footer */
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+  }
+  .footer-note {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .footer-link {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--coral); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    .wrapper { padding: 28px 24px; }
+    .stats-row { gap: 24px; }
+    h1 { letter-spacing: -2px; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="orb"></div>
+
+<div class="wrapper">
+  <header>
+    <a href="https://inbouncy.com" class="logo">Inbouncy<span>.</span></a>
+    <span class="badge">Demo Lab</span>
+  </header>
+
+  <main>
+    <span class="label">Coming Soon</span>
+    <h1>Where ideas<em>become live.</em></h1>
+    <p class="description">
+      Interactive prototypes, AI-powered tools, and web experiences — built fast, deployed live. This space showcases what we build for our clients and partners.
+    </p>
+    <div class="cta-row">
+      <a href="https://inbouncy.com/meetings/grow-better/meet-with-ebarak" class="btn-primary">
+        Book a Demo Call →
+      </a>
+      <a href="https://inbouncy.com" class="link-secondary">Visit inbouncy.com</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">340+</div>
+        <div class="stat-label">Businesses Served</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">80+</div>
+        <div class="stat-label">Agency Partners</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">10yr</div>
+        <div class="stat-label">In Business</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span class="footer-note">© 2025 Inbouncy LLC — Wyoming, USA</span>
+    <a href="mailto:ebarak@inbouncy.com" class="footer-link">ebarak@inbouncy.com</a>
+  </footer>
+</div>
+</body>
+</html>
