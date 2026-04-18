@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Demo Lab — Inbouncy</title>
+<meta name="description" content="Prospect prototype showcase by Inbouncy — AI-first inbound marketing agency. See your future site, built before you sign."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --teal: #0B2A3C;
+    --teal-dark: #071C28;
+    --teal-light: #143650;
+    --coral: #E05A33;
+    --coral-soft: #F37A5A;
+    --cream: #F5F0E8;
+    --white: #FFFFFF;
+    --grey-50: #F8F9FA;
+    --grey-100: #F1F3F5;
+    --grey-200: #E9ECEF;
+    --grey-400: #8FA3AE;
+    --grey-500: #5A7380;
+    --border: rgba(11,42,60,0.08);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', -apple-system, sans-serif;
+    background: var(--white);
+    color: var(--teal);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* ============ NAVIGATION ============ */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 56px;
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.8px;
+    color: var(--teal);
+  }
+  .logo-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--coral);
+    margin-left: 2px;
+    transform: translateY(-2px);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--teal);
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .btn-nav {
+    background: var(--teal);
+    color: var(--white) !important;
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 1 !important;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-nav:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    padding: 80px 56px 120px;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(224,90,51,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--coral);
+    padding: 6px 14px;
+    background: rgba(224,90,51,0.08);
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--coral);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 6.5vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -2.5px;
+    font-weight: 700;
+    color: var(--teal);
+    max-width: 900px;
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--coral);
+    letter-spacing: -1px;
+  }
+
+  .hero-subline {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--grey-500);
+    max-width: 620px;
+    margin-bottom: 36px;
+    font-weight: 400;
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--coral);
+    color: var(--white);
+    padding: 16px 30px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(224,90,51,0.2);
+  }
+  .btn-primary:hover {
+    background: #C44A28;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(224,90,51,0.3);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--teal);
+    padding: 16px 24px;
+    font-size: 15px;
+    font-weight: 500;
+    border-bottom: 1.5px solid var(--teal);
+    transition: gap 0.2s;
+  }
+  .btn-secondary:hover { gap: 14px; }
+
+  .hero-stats {
+    display: flex;
+    gap: 56px;
+    margin-top: 72px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat { }
+  .stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--teal);
+    line-height: 1;
+  }
+  .stat-value em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--coral);
+    font-weight: 400;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--grey-500);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  /* ============ HOW IT WORKS ============ */
+  .section {
+    padding: 96px 56px;
+  }
+  .section-header {
+    max-width: 1280px;
+    margin: 0 auto 56px;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(34px, 4.5vw, 52px);
+    letter-spacing: -1.5px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1.05;
+    max-width: 700px;
+  }
+  .section-title em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--coral);
+  }
+
+  .process-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .process-card {
+    background: var(--grey-50);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .process-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(224,90,51,0.3);
+  }
+  .process-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px;
+    color: var(--coral);
+    line-height: 1;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .process-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .process-card p {
+    font-size: 15px;
+    color: var(--grey-500);
+    line-height: 1.6;
+  }
+
+  /* ============ GALLERY ============ */
+  .gallery-section {
+    background: var(--teal);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(224,90,51,0.1) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(224,90,51,0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .gallery-section .section-header { position: relative; z-index: 1; }
+  .gallery-section .section-label { color: var(--coral-soft); }
+  .gallery-section .section-title { color: var(--cream); }
+  .gallery-section .section-subtitle {
+    font-size: 17px;
+    color: rgba(245,240,232,0.65);
+    margin-top: 16px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .gallery-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .prototype-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(245,240,232,0.1);
+    border-radius: 24px;
+    padding: 32px;
+    transition: border-color 0.3s, transform 0.3s, background 0.3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    position: relative;
+    overflow: hidden;
+  }
+  .prototype-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(224,90,51,0.06) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .prototype-card:hover {
+    border-color: rgba(224,90,51,0.4);
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.05);
+  }
+  .prototype-card:hover::before { opacity: 1; }
+
+  .proto-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .proto-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--coral-soft);
+  }
+  .proto-status .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--coral);
+    box-shadow: 0 0 12px var(--coral);
+  }
+  .proto-date {
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+    font-weight: 400;
+  }
+
+  .proto-name {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--cream);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.15;
+  }
+  .proto-industry {
+    font-size: 13px;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .proto-description {
+    font-size: 15px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+    flex-grow: 1;
+  }
+  .proto-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid rgba(245,240,232,0.1);
+    position: relative;
+    z-index: 1;
+  }
+  .proto-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .proto-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(245,240,232,0.06);
+    border-radius: 100px;
+    color: rgba(245,240,232,0.7);
+    font-weight: 500;
+  }
+  .proto-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--coral-soft);
+    font-size: 13px;
+    font-weight: 600;
+    transition: gap 0.2s;
+  }
+  .proto-link:hover { gap: 10px; color: var(--coral); }
+
+  /* Placeholder card state */
+  .prototype-card.placeholder {
+    background: rgba(255,255,255,0.015);
+    border-style: dashed;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 340px;
+  }
+  .prototype-card.placeholder .placeholder-content {
+    padding: 24px;
+  }
+  .prototype-card.placeholder h3 {
+    font-size: 22px;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .prototype-card.placeholder p {
+    font-size: 14px;
+    color: rgba(245,240,232,0.35);
+    max-width: 280px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  .prototype-card.placeholder .plus {
+    font-size: 32px;
+    color: var(--coral);
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  /* ============ CTA BAND ============ */
+  .cta-band {
+    background: var(--cream);
+    padding: 96px 56px;
+  }
+  .cta-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .cta-inner h2 {
+    font-size: clamp(34px, 4.5vw, 52px);
+    letter-spacing: -1.5px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .cta-inner h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--coral);
+  }
+  .cta-inner p {
+    font-size: 17px;
+    color: var(--grey-500);
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  .cta-trial-card {
+    background: var(--teal);
+    color: var(--cream);
+    padding: 48px 40px;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-trial-card::before {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(224,90,51,0.15) 0%, transparent 70%);
+  }
+  .trial-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--coral-soft);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .trial-hours {
+    font-family: 'Instrument Serif', serif;
+    font-size: 96px;
+    line-height: 1;
+    color: var(--cream);
+    font-style: italic;
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .trial-text {
+    font-size: 15px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.5;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .trial-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--coral);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .trial-cta:hover { background: #C44A28; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--teal-dark);
+    color: var(--cream);
+    padding: 64px 56px 32px;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 64px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(245,240,232,0.1);
+  }
+  .footer-about p {
+    font-size: 14px;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.7;
+    margin-top: 16px;
+    max-width: 380px;
+  }
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--coral-soft);
+    margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--coral-soft); }
+  .footer-bottom {
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .nav-links a:not(.btn-nav) { display: none; }
+    nav { padding: 16px 24px; }
+    .hero, .section, .cta-band, footer { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 56px; padding-bottom: 80px; }
+    .section { padding-top: 72px; padding-bottom: 72px; }
+    .hero-stats { gap: 32px; }
+    .stat-value { font-size: 28px; }
+    .process-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  /* ============ ANIMATIONS ============ */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  .fade-up.delay-1 { animation-delay: 0.1s; }
+  .fade-up.delay-2 { animation-delay: 0.25s; }
+  .fade-up.delay-3 { animation-delay: 0.4s; }
+  .fade-up.delay-4 { animation-delay: 0.55s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      Inbouncy<span class="logo-dot"></span>
+    </a>
+    <div class="nav-links">
+      <a href="#process">Process</a>
+      <a href="#showcase">Showcase</a>
+      <a href="https://inbouncy.com" target="_blank" rel="noopener">Main Site</a>
+      <a href="https://inbouncy.com/meetings/grow-better/meet-with-ebarak" class="btn-nav" target="_blank" rel="noopener">Book a Call</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow fade-up">Demo Lab — Live Prototypes</div>
+    <h1 class="fade-up delay-1">See your future site,<br/><em>built before you sign.</em></h1>
+    <p class="hero-subline fade-up delay-2">
+      Inbouncy builds real, interactive website prototypes for prospects before contracts are signed. Every card below is a live preview — designed, developed, and deployed by our team in days, not weeks.
+    </p>
+    <div class="hero-cta fade-up delay-3">
+      <a href="#showcase" class="btn-primary">
+        Explore Prototypes
+        <span>↓</span>
+      </a>
+      <a href="https://inbouncy.com/meetings/grow-better/meet-with-ebarak" class="btn-secondary" target="_blank" rel="noopener">
+        Get Your Prototype →
+      </a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div class="stat">
+        <div class="stat-value">340<em>+</em></div>
+        <div class="stat-label">Businesses Served</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">80<em>+</em></div>
+        <div class="stat-label">Agency Partners</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">1560<em>+</em></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">93<em>%</em></div>
+        <div class="stat-label">Client Retention</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="section-header">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">From discovery call<br/>to <em>live prototype</em>.</h2>
+  </div>
+  <div class="process-grid">
+    <div class="process-card">
+      <div class="process-num">01</div>
+      <h3>Discovery Call</h3>
+      <p>We uncover your goals, target audience, brand voice, and competitive landscape — the foundation of a high-converting site.</p>
+    </div>
+    <div class="process-card">
+      <div class="process-num">02</div>
+      <h3>Rapid Prototype</h3>
+      <p>Our AI-first delivery team builds an interactive, branded prototype of your future site — structured for conversion from day one.</p>
+    </div>
+    <div class="process-card">
+      <div class="process-num">03</div>
+      <h3>Live Presentation</h3>
+      <p>We walk you through your live prototype, iterate on feedback in real time, and show you exactly what partnering with us delivers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY / SHOWCASE -->
+<section class="section gallery-section" id="showcase">
+  <div class="section-header">
+    <div class="section-label">Prototype Showcase</div>
+    <h2 class="section-title">Built for <em>real prospects.</em></h2>
+    <p class="section-subtitle">Every prototype below was designed and shipped by Inbouncy as part of our sales discovery process. Click any card to explore the live site.</p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <!-- TEMPLATE CARD (duplicate & customize for each prospect) -->
+    <a href="/felicias-world" class="prototype-card">
+      <div class="proto-meta">
+        <div class="proto-status">
+          <span class="dot"></span>
+          Live Prototype
+        </div>
+        <div class="proto-date">Nov 2025</div>
+      </div>
+      <div class="proto-name">Felicia's World</div>
+      <div class="proto-industry">Lifestyle & Creative Brand</div>
+      <div class="proto-description">
+        A warm, editorial-style site prototype designed to showcase Felicia's world through rich storytelling, visual depth, and a conversion-first architecture.
+      </div>
+      <div class="proto-footer">
+        <div class="proto-tags">
+          <span class="proto-tag">Brand Site</span>
+          <span class="proto-tag">Editorial</span>
+        </div>
+        <span class="proto-link">View Live →</span>
+      </div>
+    </a>
+
+    <!-- PLACEHOLDER CARD -->
+    <div class="prototype-card placeholder">
+      <div class="placeholder-content">
+        <div class="plus">+</div>
+        <h3>Your prototype here</h3>
+        <p>Book a discovery call and we'll build a live prototype of your future site before our second meeting.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="cta-inner">
+    <div>
+      <h2>Ready to see<br/>your site <em>come to life?</em></h2>
+      <p>Book a 30-minute discovery call. We'll discuss your business, your audience, and your goals — then build a custom prototype you can see, click, and react to before signing anything.</p>
+      <a href="https://inbouncy.com/meetings/grow-better/meet-with-ebarak" class="btn-primary" target="_blank" rel="noopener">
+        Schedule Discovery Call
+        <span>→</span>
+      </a>
+    </div>
+    <div class="cta-trial-card">
+      <div class="trial-label">Risk-Free Offer</div>
+      <div class="trial-hours">15<em>h</em></div>
+      <div class="trial-text">
+        Free hours of our award-winning inbound marketing, HubSpot, SEO, and development services. No commitment. Pure value.
+      </div>
+      <a href="https://inbouncy.com/offers" class="trial-cta" target="_blank" rel="noopener">
+        Claim Your Hours →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a href="/" class="logo" style="color: var(--cream);">
+          Inbouncy<span class="logo-dot"></span>
+        </a>
+        <p>
+          AI-first inbound marketing agency delivering predictable growth for 340+ businesses and 80+ agency partners across North America and Europe.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="https://inbouncy.com/hubspot-services" target="_blank" rel="noopener">HubSpot Services</a>
+        <a href="https://inbouncy.com/inbound-marketing-services" target="_blank" rel="noopener">Inbound Marketing</a>
+        <a href="https://inbouncy.com/advanced-seo-services" target="_blank" rel="noopener">Advanced SEO</a>
+        <a href="https://inbouncy.com/website-design-development-services" target="_blank" rel="noopener">Web Development</a>
+        <a href="https://inbouncy.com/white-label-marketing-services" target="_blank" rel="noopener">White Label</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://inbouncy.com/meetings/grow-better/meet-with-ebarak" target="_blank" rel="noopener">Book a Meeting</a>
+        <a href="mailto:ebarak@inbouncy.com">ebarak@inbouncy.com</a>
+        <a href="tel:+19177181414">+1 917 718 1414</a>
+        <a href="https://inbouncy.com/contact-inbouncy" target="_blank" rel="noopener">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Inbouncy LLC · Wyoming, United States</div>
+      <div>demo.inbouncy.app — Prototype Showcase</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
